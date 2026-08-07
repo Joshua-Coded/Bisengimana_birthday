@@ -139,6 +139,64 @@ function stopFireworks() {
   fireworksInterval = null;
 }
 
+// ============ GALLERY CAROUSEL (auto-sliding) ============
+const PHOTO_COUNT = 10;
+const CAROUSEL_INTERVAL = 4200;
+const carouselTrack = document.getElementById('carouselTrack');
+const carouselDotsWrap = document.getElementById('carouselDots');
+const photos = [];
+let carIndex = 0;
+let carTimer = null;
+
+for (let i = 1; i <= PHOTO_COUNT; i++) {
+  const src = `images/photo${i}.jpg`;
+  photos.push(src);
+
+  const figure = document.createElement('figure');
+  const img = document.createElement('img');
+  img.src = src;
+  img.alt = `Bisengimana Bonavanture — birthday photo ${i}`;
+  img.loading = i === 1 ? 'eager' : 'lazy';
+  if (i === 1) figure.classList.add('active');
+  figure.appendChild(img);
+  figure.addEventListener('click', () => openLightbox(i - 1));
+  carouselTrack.appendChild(figure);
+
+  const dot = document.createElement('button');
+  dot.setAttribute('aria-label', `Go to photo ${i}`);
+  if (i === 1) dot.classList.add('active');
+  dot.addEventListener('click', () => setCarouselSlide(i - 1, true));
+  carouselDotsWrap.appendChild(dot);
+}
+
+const carFigures = Array.from(carouselTrack.children);
+const carDotEls = Array.from(carouselDotsWrap.children);
+
+function setCarouselSlide(index, userTriggered) {
+  carIndex = (index + carFigures.length) % carFigures.length;
+  carFigures.forEach((fig, i) => fig.classList.toggle('active', i === carIndex));
+  carDotEls.forEach((d, i) => d.classList.toggle('active', i === carIndex));
+  if (userTriggered) restartCarouselAuto();
+}
+
+function restartCarouselAuto() {
+  clearInterval(carTimer);
+  carTimer = setInterval(() => setCarouselSlide(carIndex + 1, false), CAROUSEL_INTERVAL);
+}
+
+function startCarouselAuto() {
+  if (carTimer) return;
+  restartCarouselAuto();
+}
+
+function stopCarouselAuto() {
+  clearInterval(carTimer);
+  carTimer = null;
+}
+
+document.getElementById('carPrev').addEventListener('click', () => setCarouselSlide(carIndex - 1, true));
+document.getElementById('carNext').addEventListener('click', () => setCarouselSlide(carIndex + 1, true));
+
 // ============ SLIDE CONTROLLER (no-scroll story mode) ============
 const slideEls = Array.from(document.querySelectorAll('.slide'));
 const dotsNav = document.getElementById('dots');
@@ -147,6 +205,7 @@ const navDown = document.getElementById('navDown');
 const swipeHint = document.getElementById('swipeHint');
 const slideProgress = document.getElementById('slideProgress');
 const LAST_SLIDE = slideEls.length - 1;
+const GALLERY_SLIDE = 2;
 let current = 0;
 let isAnimating = false;
 
@@ -177,6 +236,12 @@ function updateUI() {
     startFireworks();
   } else {
     stopFireworks();
+  }
+
+  if (current === GALLERY_SLIDE) {
+    startCarouselAuto();
+  } else {
+    stopCarouselAuto();
   }
 }
 
@@ -224,24 +289,6 @@ window.addEventListener('touchend', (e) => {
   if (Math.abs(diff) > 50) goToSlide(current + (diff > 0 ? 1 : -1));
 }, { passive: true });
 
-// ============ GALLERY GRID ============
-const PHOTO_COUNT = 10;
-const galleryGrid = document.getElementById('galleryGrid');
-const photos = [];
-
-for (let i = 1; i <= PHOTO_COUNT; i++) {
-  const src = `images/photo${i}.jpg`;
-  photos.push(src);
-  const figure = document.createElement('figure');
-  const img = document.createElement('img');
-  img.src = src;
-  img.alt = `Bisengimana Bonavanture — birthday photo ${i}`;
-  img.loading = i <= 5 ? 'eager' : 'lazy';
-  figure.appendChild(img);
-  figure.addEventListener('click', () => openLightbox(i - 1));
-  galleryGrid.appendChild(figure);
-}
-
 // ============ LIGHTBOX ============
 const lightbox = document.getElementById('lightbox');
 const lbImg = document.getElementById('lbImg');
@@ -254,10 +301,12 @@ function openLightbox(index) {
   lbIndex = index;
   lbImg.src = photos[lbIndex];
   lightbox.classList.add('open');
+  stopCarouselAuto();
 }
 
 function closeLightbox() {
   lightbox.classList.remove('open');
+  if (current === GALLERY_SLIDE) startCarouselAuto();
 }
 
 function lbShowNext() {
