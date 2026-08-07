@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Happy Birthday Bisengimana Bonavanture 🎉</title>
+<meta name="description" content="A birthday celebration for Bisengimana Bonavanture — Ntuka Jenkeke!" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎂</text></svg>" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<canvas id="confetti-canvas"></canvas>
+
+<div class="intro" id="intro">
+  <div class="intro-inner">
+    <p class="intro-label">You are invited to celebrate</p>
+    <h1 class="intro-name" id="introName"></h1>
+  </div>
+</div>
+
+<nav class="dots" id="dots" aria-label="Slide navigation"></nav>
+<div class="slide-progress" id="slideProgress"></div>
+
+<button class="nav-arrow nav-up" id="navUp" aria-label="Previous slide">▲</button>
+<button class="nav-arrow nav-down" id="navDown" aria-label="Next slide">▼</button>
+<div class="swipe-hint" id="swipeHint">swipe / scroll ↓</div>
+
+<div class="slides" id="slides">
+
+  <!-- SLIDE 0: HERO -->
+  <section class="slide hero" data-index="0">
+    <div class="hero-glow"></div>
+    <div class="stars"></div>
+    <div class="balloons" aria-hidden="true">
+      <span class="balloon">🎈</span>
+      <span class="balloon">🎈</span>
+      <span class="balloon">🎈</span>
+      <span class="balloon">🎈</span>
+      <span class="balloon">🎈</span>
+      <span class="balloon">🎈</span>
+      <span class="balloon">🎈</span>
+    </div>
+    <div class="hero-content">
+      <p class="eyebrow">A Special Day For</p>
+      <h1 class="name">Bisengimana<br><span>Bonavanture</span></h1>
+      <p class="catchphrase">"Ntuka Jenkeke" <span>🎉</span></p>
+      <p class="subtitle">Wishing you a day as bold, bright and unstoppable as you are.</p>
+      <button class="celebrate-btn" id="celebrateBtn">Celebrate With Me 🎈</button>
+    </div>
+  </section>
+
+  <!-- SLIDE 1: MESSAGE -->
+  <section class="slide message" data-index="1">
+    <div class="section-inner">
+      <p class="tag">A Birthday Note</p>
+      <h2>Happy Birthday, Bisengimana! 🥳</h2>
+      <p class="message-text line-1">
+        Another year, another chapter of greatness written by you. From the way you light up
+        every room to the unmistakable sound of your favorite words — <em>"Ntuka Jenkeke"</em> —
+        you bring energy, laughter, and realness wherever you go. Today, we celebrate not just
+        the years you've lived, but the joy, strength, and love you've shared along the way.
+      </p>
+      <p class="message-text line-2">
+        May this new year bring you more wins, more laughter, and more unforgettable moments
+        with the people who love you. Here's to you, today and always — <em>Ntuka Jenkeke!</em>
+      </p>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: GALLERY -->
+  <section class="slide gallery" data-index="2">
+    <div class="section-inner gallery-inner">
+      <p class="tag">Memories</p>
+      <h2>Moments Worth Celebrating</h2>
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </div>
+  </section>
+
+  <!-- SLIDE 3: VIDEO -->
+  <section class="slide video-section" data-index="3">
+    <div class="section-inner">
+      <p class="tag">Watch</p>
+      <h2>A Little Celebration Moment 🎥</h2>
+      <div class="video-frame">
+        <video controls playsinline preload="metadata" poster="images/photo1.jpg">
+          <source src="video/celebration.mp4" type="video/mp4" />
+          Your browser does not support the video tag.
+        </video>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 4: FOOTER / CREDITS -->
+  <section class="slide footer-slide" data-index="4">
+    <div class="footer-content">
+      <p class="footer-phrase">Ntuka Jenkeke</p>
+      <p class="footer-sub">Happy Birthday, Bisengimana Bonavanture 🎂💙</p>
+      <p class="footer-credit">Made with love by <span>Eunice Furaha Ariyo</span></p>
+      <p class="footer-year" id="year"></p>
+    </div>
+  </section>
+
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <button class="lb-close" id="lbClose" aria-label="Close">✕</button>
+  <button class="lb-nav lb-prev" id="lbPrev" aria-label="Previous">‹</button>
+  <img class="lb-img" id="lbImg" src="" alt="" />
+  <button class="lb-nav lb-next" id="lbNext" aria-label="Next">›</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
